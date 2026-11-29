@@ -782,7 +782,7 @@ const ARCADE_MODES={},DUEL=CONFIG.duel||{},ARCADE_PICK=QUERY.get('arcade')||'';
 const arcade={meshes:[],letter:''};
 function arcadeMode(key,m){ARCADE_MODES[key]=m;}
 const arcadeKeyOf=l=>DUEL[l]||l;
-const arcadeLetters=()=>(ARCADE_PICK?[ARCADE_PICK]:Object.keys(DUEL)).filter(l=>ARCADE_MODES[arcadeKeyOf(l)]);
+const arcadeLetters=()=>(ARCADE_PICK?[ARCADE_PICK]:RELEASE?[]:Object.keys(DUEL))   // the release shows a duel mode only when the link asks for it (?arcade=A); they are not part of the launch.filter(l=>ARCADE_MODES[arcadeKeyOf(l)]);
 const arcadeCur=()=>range.on&&STAGES[range.stage]&&STAGES[range.stage].arcade?ARCADE_MODES[STAGES[range.stage].arcade]:null;
 function arcadeTarget(mesh,data){mesh.userData.target={kind:'arcade',root:mesh,base:mesh,scale:1,...data};if(!arcade.meshes.includes(mesh))arcade.meshes.push(mesh);rangeTargets();return mesh.userData.target;}
 function arcadeDrop(mesh){const k=arcade.meshes.indexOf(mesh);if(k>=0)arcade.meshes.splice(k,1);rangeTargets();}
@@ -2759,6 +2759,7 @@ function vrLocomotion(dt,frame){
   const gp=h.source?.gamepad;if(!gp||climbing)continue;
   if(BOW2&&h===drawHand&&charging){const tv=gp.buttons[0]?.value;if(tv>=.85){bow2.hi=true;bow2.earlyAt=0;}else if(bow2.hi&&tv<.8&&!bow2.earlyAt)bow2.earlyAt=elapsed;}
   const ax=gp.axes,sx=ax.length>=4?ax[2]:ax[0]||0,sy=ax.length>=4?ax[3]:ax[1]||0,click=!!gp.buttons[3]?.pressed;if(PADS){padStep(h,gp);padSticks(h,sx,sy,click,dt,eye,off);continue;}
+  if(VRMENU){const down=!!gp.buttons[5]?.pressed;if(down&&!h.menuKey)padDo('menu',h.source.handedness,h.source.handedness==='left'?'Y':'B',h);h.menuKey=down;}   // without the pad map, the upper face button on either hand (Y or B) opens and closes the headset menu
   if(h.source.handedness==='left'){
    if(click&&!h.ran)running=!running;h.ran=click;
    const mag=hyp(sx,sy);
@@ -2857,7 +2858,7 @@ async function initXR(){
   renderer.xr.setReferenceSpaceType(floor?'local-floor':'local');await renderer.xr.setSession(session);
   $('hud').style.display='none';$('start').hidden=true;playing=false;cancel();keys.clear();
   localEyeOffset=floor?0:1.6;rig.rotation.y=look.yaw;camera.position.set(0,0,0);camera.rotation.set(0,0,0);rig.position.y=groundAt(rig.position.x,rig.position.z)+localEyeOffset;
-  if(range.on)say('Stage '+(range.stage+1)+'  ·  '+STAGES[range.stage].name,5);else say(state.lesson<5?'The training yard is close by  ·  follow the gold needle':'Seven bells sleep in the vale',6);vrVy=0;lastPanel=null;for(const h of hands)h.climb=null;
+  if(range.on)say('Stage '+(range.stage+1)+'  ·  '+STAGES[range.stage].name+(VRMENU?'  ·  '+(PADS?'bow hand upper button':'Y or B')+': menu':''),5);else say(state.lesson<5?'The training yard is close by  ·  follow the gold needle':'Seven bells sleep in the vale',6);vrVy=0;lastPanel=null;for(const h of hands)h.climb=null;
   if(VRMENU&&clothReturning())setTimeout(vrMenuOpen,600);   // once the headset has given its first pose
   session.addEventListener('end',()=>{vrMenuClose();const restore=leaveVR();restore();$('hud').style.display='';$('play').textContent='Return to the vale';$('start').hidden=false;save();},{once:true});
  }catch(e){$('start').hidden=false;say('VR could not start. '+e.message,5);}};
@@ -2890,7 +2891,8 @@ function vrMenuDraw(){
   const i=clothStage(),stars=R.stars.reduce((a,b)=>a+(b||0),0);
   text(RELEASE?CONFIG.title:'The Seven Bells',m.W/2,92,76);text('★ '+stars+' of '+STAGES.length*3,m.W/2,162,40);
   spot('continue',292,206,440,110,'Continue',64,true);text('Stage '+(i+1)+'  ·  '+STAGES[i].name,m.W/2,350,36,PLUM,false);
-  spot('stages',232,400,260,80,'Stages',48);spot('settings',532,400,260,80,'Settings',48);
+  const sy=WATCH?380:400;spot('stages',232,sy,260,80,'Stages',48);spot('settings',532,sy,260,80,'Settings',48);
+  if(WATCH)spot('watch',232,476,560,80,'Bell Watch'+(R.watchBest?'  ·  best '+R.watchBest:''),44);   // the launch's wave mode, startable without leaving the headset
  }else if(m.face==='stages'){
   spot('home',40,36,190,64,'◀ Back',40);text('Stages',m.W/2,68,52);
   const n=STAGES.length,rows=Math.ceil(n/3),h=Math.min(64,(m.H-150)/rows),w=306;
@@ -2930,6 +2932,7 @@ function vrMenuStep(){
 function vrMenuPress(h){
  const m=vrMenu,k=hands.indexOf(h),s=vrMenuAim(h,k);if(!s)return;const id=s.id;note(660,.12,'triangle',.06,0,990);buzz(h,.4,30);
  if(id==='continue'){vrMenuClose();say('Stage '+(range.stage+1)+'  ·  '+STAGES[range.stage].name,4);return;}
+ if(id==='watch'){vrMenuClose();watchStart();return;}
  if(id==='home'||id==='stages'||id==='settings'){m.face=id;m.hover=null;vrMenuDraw();return;}
  if(id==='handR'||id==='handL'){setHand(id==='handR'?'right':'left');vrMenuDraw();return;}
  if(id==='drawTwo'||id==='drawOne'){setDraw(id==='drawTwo'?'two':'one');vrMenuDraw();return;}

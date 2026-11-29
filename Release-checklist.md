@@ -41,7 +41,8 @@ Test site for these checks: https://archery-range-test.vercel.app (the release b
 - [ ] Quest: a run started from the Bell Watch button plays in VR to the end cloth, and AGAIN works when shot
 - [ ] Quest: no stutter when the field is fullest (last minute), and no tester feels unwell
 - [ ] Best score survives a reload
-- [ ] Known gap: in VR there is no menu (`vrmenu` is off), so a player taps Bell Watch before entering VR. Either accept this for the early build and say so on the title card, or switch the VR menu on and test it
+- [x] The headset menu is on (`vrmenu`, 29 November) and has a Bell Watch button; Y or B opens and closes it in VR. Passes `tests/menu.html` and `tests/pads.html` with a stand-in controller
+- [ ] Quest: the menu opens on entering VR for a returning player; Y or B opens it for anyone; pointing and the trigger pick Continue, Stages, Settings and Bell Watch; the cloth is readable at 2.4 m
 - [ ] The blurb in `src/config.json` and the release page mention Bell Watch (the blurb now names only the seventeen trials)
 
 ### Recovery

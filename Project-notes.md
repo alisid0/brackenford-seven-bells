@@ -49,7 +49,7 @@ The developer's Day 1 playtest on computer and Quest, using `Day-1-test-sheet.md
 22. Arrows: Standard, Bodkin, Swift, Bell and Tracer. Ember is deferred. Arcade uses one fixed bow and the standard arrow in its first ruleset.
 23. Bows: recurve and longbow are built in code from the present bow; the Thornwood and Bellwarden's bows go through Tripo. All share the same grip, rest and string points.
 24. Mixed reality starts with "the window": one stationary lane seen through a wall, after release.
-25. Arcade is not part of the launch and has no Day 5 decision. Day 5 decides the desktop and Quest release only.
+25. ~~Arcade is not part of the launch.~~ Replaced on 29 November 2026 by the developer's word, "Trials + Bell Watch": the launch carries the 17 Trials and Bell Watch. Bell Watch is already on in the release build (`watch: true`). Still open: whether it ships with the first-cut rules or the new rules (`watch2`), decided after the headset test. The Claude vs Gemini arcade modes are not part of the launch.
 27. VR presence is a design pillar. After release, stages gain shooting positions that use height, depth and water: a tower top, a cliff ledge, a rope bridge, a creek crossing, a jetty and boat, a bell tower. These are places to shoot from, not long walks, and every one has a comfort option (height off, sway off, fade or walk). Listed in `Asset-and-XR-list.md`.
 28. Concept images for the theme, title menu and interface kit are being made with ChatGPT now, one at a time, each approved by the developer. They are pictures only: no game change before release, and nothing goes to Tripo until ChatGPT has reviewed it.
 26. Which Quest failures allow an "experimental" VR label, and which mean the Enter VR button is withheld, are defined in `Release-checklist.md`.
@@ -58,7 +58,6 @@ The developer's Day 1 playtest on computer and Quest, using `Day-1-test-sheet.md
 - The public site is not changed, and nothing is merged to `main`, without the developer's explicit approval.
 - New features stay on `release-prep`, behind switches, until accepted.
 - No new gameplay features or 3D assets before the release.
-- No Arcade code until the first headset playtest has been reviewed.
 - Only real game screenshots in promotional material.
 - The title is a setting in `src/config.json`, not final until an availability check and the developer's approval.
 - No claim of mixed-reality support until it has been tested on Quest hardware.

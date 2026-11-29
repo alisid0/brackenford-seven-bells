@@ -35,6 +35,15 @@ Test site for these checks: https://archery-range-test.vercel.app (the release b
 - [ ] Frame rate: no visible stutter on the busiest shipped stage; measured figure recorded
 - [ ] No tester reports nausea
 
+### Bell Watch (in the launch since 29 November)
+- [ ] Decide which rules ship: the first cut, or the new rules (`watch2`), after playing both in the headset
+- [ ] Desktop: the Bell Watch button starts a run; a full three-minute run reaches the end cloth; AGAIN starts another
+- [ ] Quest: a run started from the Bell Watch button plays in VR to the end cloth, and AGAIN works when shot
+- [ ] Quest: no stutter when the field is fullest (last minute), and no tester feels unwell
+- [ ] Best score survives a reload
+- [ ] Known gap: in VR there is no menu (`vrmenu` is off), so a player taps Bell Watch before entering VR. Either accept this for the early build and say so on the title card, or switch the VR menu on and test it
+- [ ] The blurb in `src/config.json` and the release page mention Bell Watch (the blurb now names only the seventeen trials)
+
 ### Recovery
 - [ ] Leaving VR and re-entering works
 - [ ] Taking the headset off and putting it back on resumes play
@@ -52,7 +61,7 @@ Test site for these checks: https://archery-range-test.vercel.app (the release b
 - [ ] Page title, description and share preview say what the game is
 
 ## Fallback (decided on Day 5)
-Day 5 decides the desktop and Quest release only; Arcade is not part of it. Say nothing stronger about VR than what was tested on a real headset, and name on the release page only the headset models and input methods actually tested.
+Day 5 decides the desktop and Quest release, Trials and Bell Watch. If Bell Watch fails in the headset but the Trials pass, Bell Watch can be switched off (`watch: false`) and the Trials ship alone. Say nothing stronger about VR than what was tested on a real headset, and name on the release page only the headset models and input methods actually tested.
 
 **VR may ship labelled "experimental, Quest Browser"** if the only failures are of this kind:
 - hand tracking unreliable (then hand tracking is not mentioned, and controllers are named as the supported input);
@@ -70,4 +79,4 @@ Day 5 decides the desktop and Quest release only; Arcade is not part of it. Say 
 - any error banner appears in VR in normal play.
 
 ## Not in this release
-Shop and upgrades, boss, enemies that attack, new creatures, mobile touch, leaderboards, music, the Unity project. All 29 stages stay in the code; stages left out of the release are hidden, not deleted.
+The Claude vs Gemini arcade modes, shop and upgrades, boss, enemies that attack, new creatures, mobile touch, leaderboards, music, the Unity project. All 29 stages stay in the code; stages left out of the release are hidden, not deleted.

@@ -782,7 +782,7 @@ const ARCADE_MODES={},DUEL=CONFIG.duel||{},ARCADE_PICK=QUERY.get('arcade')||'';
 const arcade={meshes:[],letter:''};
 function arcadeMode(key,m){ARCADE_MODES[key]=m;}
 const arcadeKeyOf=l=>DUEL[l]||l;
-const arcadeLetters=()=>(ARCADE_PICK?[ARCADE_PICK]:RELEASE?[]:Object.keys(DUEL))   // the release shows a duel mode only when the link asks for it (?arcade=A); they are not part of the launch.filter(l=>ARCADE_MODES[arcadeKeyOf(l)]);
+const arcadeLetters=()=>(ARCADE_PICK?[ARCADE_PICK]:RELEASE?[]:Object.keys(DUEL)).filter(l=>ARCADE_MODES[arcadeKeyOf(l)]);   // the release shows a duel mode only when the link asks for it (?arcade=A); they are not part of the launch
 const arcadeCur=()=>range.on&&STAGES[range.stage]&&STAGES[range.stage].arcade?ARCADE_MODES[STAGES[range.stage].arcade]:null;
 function arcadeTarget(mesh,data){mesh.userData.target={kind:'arcade',root:mesh,base:mesh,scale:1,...data};if(!arcade.meshes.includes(mesh))arcade.meshes.push(mesh);rangeTargets();return mesh.userData.target;}
 function arcadeDrop(mesh){const k=arcade.meshes.indexOf(mesh);if(k>=0)arcade.meshes.splice(k,1);rangeTargets();}
